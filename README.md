@@ -18,13 +18,13 @@ The objective is to demonstrate practical Cloud Engineering skills across infras
 ```text
 cloud-engineering-portfolio/
 │
-├── 01-application/
+├── 01-application/(.py, .txt, .md)
 │   ├── app/
 │   ├── requirements.txt
 │   ├── Dockerfile
 │   └── README.md
 │
-├── 02-infrastructure/
+├── 02-infrastructure/(.tf, .tfvars, .tfstate, .md)
 │   │
 │   ├── terraform/
 │   │   │
@@ -76,7 +76,7 @@ cloud-engineering-portfolio/
 │   │
 │   └── README.md
 │
-├── 03-monitoring-operations/
+├── 03-monitoring-operations/(.json, .sh, .py, .md)
 │   ├── cloudwatch/
 │   ├── cloudtrail/
 │   ├── x-ray/
@@ -85,7 +85,7 @@ cloud-engineering-portfolio/
 │   ├── disaster-recovery/
 │   └── README.md
 │
-└── 04-deployment-documentation/
+└── 04-deployment-documentation/(.yaml, .yml, .md, .mp4, .png, .jpg)
     ├── ci-cd/
     ├── docker/
     ├── kubernetes/
