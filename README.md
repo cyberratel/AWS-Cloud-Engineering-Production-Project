@@ -1,6 +1,106 @@
-###Production workflow order
+# Cloud Engineering Production Portfolio
 
-### **1.1 Install and configure development tools**
+## Project Overview
+
+This repository contains a Cloud Engineering portfolio focused on building, deploying, securing, monitoring and operating production-grade cloud applications on Amazon Web Services (AWS).
+
+The project uses a single Python application deployed across four different AWS production environments:
+
+1. Amazon EC2 – Virtual Machine Production
+2. Amazon ECS – Container Production
+3. Amazon EKS – Kubernetes Production
+4. AWS Lambda – Serverless Production
+
+The objective is to demonstrate practical Cloud Engineering skills across infrastructure provisioning, application deployment, containerization, networking, identity and security, monitoring, observability, troubleshooting, backup and disaster recovery.
+
+## Repository Structure
+
+```text
+cloud-engineering-portfolio/
+│
+├── 01-application/
+│   ├── app/
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── README.md
+│
+├── 02-infrastructure/
+│   │
+│   ├── terraform/
+│   │   │
+│   │   ├── 01-networking/
+│   │   │   ├── vpc/
+│   │   │   ├── vpc-endpoints/
+│   │   │   ├── route53/
+│   │   │   ├── alb/
+│   │   │   └── api-gateway/
+│   │   │
+│   │   ├── 02-compute/
+│   │   │   ├── ec2/
+│   │   │   │   ├── instances/
+│   │   │   │   ├── launch-templates/
+│   │   │   │   └── autoscaling/
+│   │   │   │
+│   │   │   ├── ecs/
+│   │   │   │   ├── clusters/
+│   │   │   │   ├── services/
+│   │   │   │   ├── task-definitions/
+│   │   │   │   └── fargate/
+│   │   │   │
+│   │   │   ├── eks/
+│   │   │   │   ├── clusters/
+│   │   │   │   └── node-groups/
+│   │   │   │
+│   │   │   └── lambda/
+│   │   │       ├── functions/
+│   │   │       └── permissions/
+│   │   │
+│   │   ├── 03-messaging-storage/
+│   │   │   ├── s3/
+│   │   │   ├── ebs/
+│   │   │   ├── efs/
+│   │   │   ├── rds/
+│   │   │   ├── sns/
+│   │   │   ├── sqs/
+│   │   │   └── dynamodb/
+│   │   │
+│   │   └── 04-identity-security/
+│   │       ├── iam/
+│   │       ├── kms/
+│   │       ├── secrets-manager/
+│   │       ├── guardduty/
+│   │       ├── security-hub/
+│   │       ├── access-analyzer/
+│   │       ├── identity-center/
+│   │       └── organizations/
+│   │
+│   └── README.md
+│
+├── 03-monitoring-operations/
+│   ├── cloudwatch/
+│   ├── cloudtrail/
+│   ├── x-ray/
+│   ├── configuration/
+│   ├── backup/
+│   ├── disaster-recovery/
+│   └── README.md
+│
+└── 04-deployment-documentation/
+    ├── ci-cd/
+    ├── docker/
+    ├── kubernetes/
+    ├── helm/
+    ├── documentation/
+    └── README.md
+```
+
+---
+
+# Project Implementation Workflow
+
+## PHASE 1 — Development Environment and Python Application
+
+### 1.1 Install and configure development tools
 
 1. Install Python.
 2. Install VS Code.
@@ -11,961 +111,785 @@
 7. Configure AWS CLI.
 8. Verify AWS CLI authentication.
 9. Configure Git.
-10. Create a GitHub account/repository connection in VS Code.
-11. Verify Docker is running.
-12. Verify Terraform installation.
-13. Verify Python installation.
+10. Connect VS Code to GitHub.
+11. Verify Docker.
+12. Verify Terraform.
+13. Verify Python.
 14. Verify GitHub connectivity.
 
-### **1.2 Develop the Python application**
+### 1.2 Develop the Python application
 
 1. Create project directory.
 2. Create Python application.
-3. Create application requirements file.
-4. Configure Python application.
-5. Configure application environment variables.
-6. Configure application health-check endpoint.
-7. Configure application logging.
-8. Configure application error handling.
-9. Configure application database integration code.
-10. Configure application Secrets Manager integration code.
-11. Configure application persistent storage integration code.
-12. Test application functionality locally.
+3. Create requirements file.
+4. Configure application environment variables.
+5. Configure health-check endpoint.
+6. Configure application logging.
+7. Configure error handling.
+8. Configure database integration.
+9. Configure Secrets Manager integration.
+10. Configure persistent storage integration.
+11. Test application functionality locally.
 
-### **1.3 Containerize the application**
+### 1.3 Containerize the application
 
 1. Create Dockerfile.
-2. Configure Docker image dependencies.
-3. Configure Docker application startup command.
+2. Configure image dependencies.
+3. Configure application startup command.
 4. Build Docker image.
 5. Run Docker container locally.
 6. Test application inside Docker.
-7. Verify application health-check endpoint.
+7. Verify health checks.
 8. Verify application logging.
 9. Test container restart.
-10. Verify application functionality.
-11. Prepare application configuration for EC2, ECS and EKS deployments.
+10. Prepare application for EC2, ECS and EKS deployments.
 
-### **1.4 Prepare project repository**
+### 1.4 Prepare project repository
 
 1. Create GitHub repository.
-2. Create project directory structure.
-3. Initialize Git repository.
+2. Create repository directory structure.
+3. Initialize Git.
 4. Create `.gitignore`.
-5. Create README.md.
+5. Create README files.
 6. Add application files.
 7. Add Dockerfile.
 8. Add requirements file.
 9. Commit project files.
 10. Push project to GitHub.
 
-## **PHASE 2 — Terraform Foundation and Infrastructure Deployment Preparation**
+---
 
-Before creating AWS infrastructure, prepare Terraform and its state management.
+## PHASE 2 — Terraform Foundation
 
-### **2.1 Configure Terraform**
+### 2.1 Configure Terraform
 
-1. Create Terraform project directory.
-2. Create Terraform project structure.
-3. Configure Terraform version requirements.
-4. Configure AWS provider.
-5. Configure AWS region.
-6. Configure Terraform variables.
-7. Configure Terraform outputs.
-8. Configure Terraform resource naming.
-9. Configure Terraform environment variables.
-10. Configure Terraform state storage.
+1. Configure Terraform version requirements.
+2. Configure AWS provider.
+3. Configure AWS region.
+4. Configure Terraform variables.
+5. Configure Terraform outputs.
+6. Configure resource naming.
+7. Configure environment variables.
+8. Configure Terraform state management.
 
-### **2.2 Bootstrap Terraform remote state**
-
-The remote state backend must be prepared before using it for the main infrastructure deployment.
+### 2.2 Bootstrap Terraform remote state
 
 1. Create S3 bucket for Terraform state.
-2. Enable S3 bucket versioning.
-3. Configure S3 bucket encryption.
-4. Configure S3 bucket access restrictions.
-5. Configure Terraform state locking using S3 lockfiles.
+2. Enable bucket versioning.
+3. Configure encryption.
+4. Configure bucket access restrictions.
+5. Configure state locking using S3 lockfiles.
 6. Configure Terraform backend.
 7. Initialize Terraform.
 8. Verify remote state storage.
 
-### **2.3 Configure Terraform workflow**
+### 2.3 Configure Terraform workflow
 
 1. Configure Terraform initialization.
-2. Configure Terraform formatting.
-3. Configure Terraform validation.
-4. Configure Terraform plan.
-5. Configure Terraform apply.
-6. Configure Terraform destroy.
+2. Configure formatting.
+3. Configure validation.
+4. Configure plan.
+5. Configure apply.
+6. Configure destroy.
 7. Test Terraform initialization.
 8. Test Terraform validation.
 9. Test Terraform plan.
-10. Verify Terraform state management.
+10. Verify state management.
 
-## **PHASE 3 — GitHub Actions and CI/CD Authentication**
+---
 
-Prepare automated infrastructure deployment before starting the main infrastructure deployment.
+## PHASE 3 — GitHub Actions and CI/CD Authentication
 
-### **3.1 Configure deployment authentication**
+### 3.1 Configure deployment authentication
 
-1. Create IAM deployment role for CI/CD.
+1. Create IAM deployment role.
 2. Configure GitHub Actions OIDC identity provider.
 3. Configure IAM trust policy.
-4. Configure GitHub repository restrictions in the trust policy.
-5. Configure IAM permissions for Terraform deployment.
-6. Configure permissions for required AWS services.
-7. Verify GitHub Actions OIDC authentication.
+4. Restrict repository access in trust policy.
+5. Configure Terraform deployment permissions.
+6. Configure required AWS service permissions.
+7. Verify OIDC authentication.
 
-### **3.2 Create GitHub Actions workflow**
+### 3.2 Create GitHub Actions workflow
 
-1. Create GitHub Actions workflow directory.
-2. Create CI/CD workflow file.
+1. Create workflow directory.
+2. Create workflow files.
 3. Configure workflow triggers.
 4. Configure GitHub Actions permissions.
 5. Configure OIDC authentication.
 6. Configure AWS credentials.
 7. Configure Terraform initialization.
-8. Configure Terraform formatting checks.
-9. Configure Terraform validation.
+8. Configure formatting checks.
+9. Configure validation.
 10. Configure Terraform plan.
-11. Configure Terraform apply workflow.
-12. Configure deployment authentication through GitHub Actions OIDC.
+11. Configure Terraform apply.
 
-### **3.3 Test CI/CD**
+### 3.3 Test CI/CD
 
-1. Push workflow files to GitHub.
-2. Trigger GitHub Actions workflow.
-3. Verify GitHub Actions authentication.
+1. Push workflow files.
+2. Trigger GitHub Actions.
+3. Verify authentication.
 4. Verify Terraform initialization.
-5. Verify Terraform validation.
+5. Verify validation.
 6. Verify Terraform plan.
 7. Test infrastructure deployment.
-8. Verify successful infrastructure deployment.
+8. Verify successful deployment.
 
-## **PHASE 4 — AWS Networking and VPC Infrastructure**
+---
 
-Now begin building the actual AWS production environment.
+## PHASE 4 — Terraform Networking Infrastructure
 
-### **4.1 Create VPC infrastructure**
+### 4.1 Configure shared VPC infrastructure
 
 1. Create VPC.
-2. Configure VPC CIDR block.
-3. Enable VPC DNS support.
-4. Enable VPC DNS hostnames.
+2. Configure CIDR block.
+3. Enable DNS support.
+4. Enable DNS hostnames.
 5. Create public subnets.
 6. Create private application subnets.
 7. Create private database subnets.
 8. Distribute subnets across Availability Zones.
 
-### **4.2 Configure internet connectivity**
+### 4.2 Configure internet connectivity
 
 1. Create Internet Gateway.
-2. Attach Internet Gateway to VPC.
+2. Attach Internet Gateway.
 3. Create public route tables.
-4. Configure public Internet Gateway routes.
-5. Associate public subnets with route tables.
+4. Configure public routes.
+5. Associate public subnets.
 6. Create NAT Gateway.
-7. Allocate Elastic IP for NAT Gateway.
+7. Allocate Elastic IP.
 8. Create private application route tables.
-9. Configure private application outbound routes.
-10. Associate private application subnets with route tables.
-11. Create database route tables.
-12. Associate private database subnets with route tables.
-13. Verify subnet routing.
+9. Configure private outbound routes.
+10. Create database route tables.
+11. Verify subnet routing.
 
-### **4.3 Configure network security**
+### 4.3 Configure network security
 
 1. Create application security groups.
 2. Create database security groups.
 3. Create EFS security group.
 4. Create ALB security group.
 5. Create VPC endpoint security group.
-6. Configure inbound security group rules.
-7. Configure outbound security group rules.
-8. Restrict RDS access to application security groups.
-9. Restrict EFS access to application security groups.
-10. Verify network security rules.
+6. Configure inbound rules.
+7. Configure outbound rules.
+8. Restrict RDS access.
+9. Restrict EFS access.
+10. Verify network security.
 
-### **4.4 Configure VPC Endpoints**
+### 4.4 Configure VPC Endpoints
 
-Create the private AWS service connectivity required by the production environment.
+1. Create S3 Gateway Endpoint.
+2. Create ECR API Endpoint.
+3. Create ECR Docker Endpoint.
+4. Create Secrets Manager Endpoint.
+5. Create CloudWatch Logs Endpoint.
+6. Create Systems Manager Endpoint.
+7. Configure endpoint security groups.
+8. Configure endpoint policies.
+9. Verify private connectivity.
 
-1. Create S3 Gateway VPC Endpoint.
-2. Associate S3 endpoint with required route tables.
-3. Create ECR API VPC Endpoint.
-4. Create ECR Docker VPC Endpoint.
-5. Create Secrets Manager VPC Endpoint.
-6. Create CloudWatch Logs VPC Endpoint.
-7. Create Systems Manager VPC Endpoint.
-8. Create required Systems Manager messaging endpoints.
-9. Configure VPC endpoint security groups.
-10. Configure VPC endpoint policies.
-11. Verify private connectivity to AWS services.
+### 4.5 Configure Route 53
 
-## **PHASE 5 — IAM Security, Storage, Database and Container Registry**
+1. Create hosted zone.
+2. Configure domain name servers.
+3. Verify DNS delegation.
+4. Prepare EC2 DNS records.
+5. Prepare ECS DNS records.
+6. Prepare EKS DNS records.
+7. Prepare Lambda API domain configuration.
 
-This phase prepares the shared infrastructure that all three deployment environments will use.
+### 4.6 Configure Application Load Balancer
 
-### **5.1 Configure foundational IAM permissions**
-
-1. Create EC2 IAM role.
-2. Configure EC2 IAM policies.
-3. Create EC2 instance profile.
-4. Configure EC2 permissions for Systems Manager.
-5. Configure EC2 permissions for ECR.
-6. Configure EC2 permissions for Secrets Manager.
-7. Configure EC2 permissions for CloudWatch.
-8. Configure least-privilege application permissions.
-
-### **5.2 Create shared EFS storage**
-
-EFS must be ready before deploying applications that depend on shared persistent storage.
-
-1. Create EFS filesystem.
-2. Configure EFS encryption at rest.
-3. Create EFS mount targets.
-4. Configure EFS security group.
-5. Create EFS access point if required.
-6. Configure EFS access point permissions.
-7. Configure EFS directory permissions.
-8. Verify EFS networking.
-9. Verify EFS mount target availability.
-10. Verify shared storage access.
-
-### **5.3 Create RDS database infrastructure**
-
-1. Create RDS subnet group.
-2. Configure RDS security group rules.
-3. Configure database engine.
-4. Configure database instance specifications.
-5. Configure database storage.
-6. Configure database encryption.
-7. Configure database backup settings.
-8. Create RDS instance.
-9. Configure database.
-10. Verify RDS provisioning.
-11. Verify database availability.
-12. Verify private database connectivity.
-
-### **5.4 Configure Secrets Manager**
-
-1. Create Secrets Manager secret.
-2. Generate or configure RDS credentials.
-3. Store RDS credentials in Secrets Manager.
-4. Configure secret encryption.
-5. Configure EC2 IAM permissions for Secrets Manager.
-6. Configure private Secrets Manager VPC Endpoint.
-7. Configure secret access policies.
-8. Verify private Secrets Manager access.
-9. Verify application IAM access to secrets.
-
-### **5.5 Create EBS storage**
-
-Prepare the additional block storage required by the EC2 deployment.
-
-1. Create additional EBS volume.
-2. Configure EBS volume type.
-3. Configure EBS encryption.
-4. Configure EBS availability zone.
-5. Verify EBS volume provisioning.
-
-### **5.6 Create Amazon ECR container registry**
-
-1. Create ECR repository.
-2. Configure ECR image scanning.
-3. Configure ECR encryption.
-4. Configure ECR lifecycle policy.
-5. Configure IAM permissions for ECR.
-6. Authenticate Docker to ECR.
-7. Tag Docker image.
-8. Push Docker image to ECR.
-9. Verify ECR image.
-10. Configure ECR access through VPC Endpoints.
-11. Test ECR access through VPC Endpoints.
-
-## **PHASE 6 — Domain, SSL/TLS and Application Load Balancer Infrastructure**
-
-Prepare the application entry point before deploying the production workloads.
-
-### **6.1 Configure Route 53**
-
-1. Create Route 53 hosted zone.
-2. Configure domain name servers at the domain registrar.
-3. Verify hosted zone delegation.
-4. Prepare DNS records for EC2.
-5. Prepare DNS records for ECS.
-6. Prepare DNS records for EKS.
-
-### **6.2 Configure SSL/TLS**
-
-1. Request ACM SSL/TLS certificate.
-2. Configure certificate domain names.
-3. Create ACM DNS validation records.
-4. Validate ACM certificate.
-5. Verify certificate issuance.
-
-### **6.3 Create Application Load Balancer**
+For EC2, ECS and EKS:
 
 1. Create ALB.
 2. Configure ALB scheme.
-3. Configure ALB networking.
+3. Configure networking.
 4. Select public subnets.
 5. Configure ALB security group.
-6. Create EC2 Target Group.
-7. Configure EC2 Target Group health checks.
-8. Create ALB HTTP listener.
-9. Create ALB HTTPS listener.
+6. Create Target Groups.
+7. Configure health checks.
+8. Create HTTP listener.
+9. Create HTTPS listener.
 10. Attach ACM certificate.
 11. Configure HTTP-to-HTTPS redirect.
 12. Verify ALB configuration.
 
-### **6.4 Prepare application traffic routing**
+### 4.7 Configure API Gateway
 
-1. Configure EC2 application routing.
-2. Prepare ECS application routing.
-3. Prepare EKS ingress/load-balancer integration.
-4. Configure listener rules.
-5. Configure host-based routing.
-6. Verify ALB listener configuration.
-7. Verify Target Group health-check configuration.
+For Lambda:
 
-*Note: ECS will use an IP-type Target Group. EC2 will use an instance-type Target Group. EKS can use the AWS Load Balancer Controller to provision an ALB; sharing an ALB with other environments requires deliberate IngressGroup configuration.*
+1. Create API Gateway.
+2. Configure API resources and routes.
+3. Configure HTTP methods.
+4. Configure Lambda integration.
+5. Configure API permissions.
+6. Configure stages.
+7. Configure deployment.
+8. Verify API endpoints.
 
-## **PHASE 7 — Initial EC2 Instance and Application Deployment**
+---
 
-Now that networking, IAM, storage, database, secrets, container registry and load balancing are ready, build the initial EC2 application environment.
+## PHASE 5 — Terraform Compute Infrastructure
 
-### **7.1 Create initial EC2 instance**
+### 5.1 EC2 Production
 
-1. Create initial EC2 instance.
-2. Select EC2 instance type.
-3. Select AMI.
-4. Configure private subnet networking.
-5. Configure EC2 security group.
-6. Attach EC2 IAM instance profile.
-7. Configure EC2 User Data.
-8. Configure EBS root volume.
-9. Attach additional EBS volume.
-10. Verify EC2 instance provisioning.
-
-### **7.2 Configure EC2 operating environment**
-
-1. Configure EC2 access through Systems Manager.
-2. Verify EC2 access through SSM Session Manager.
-3. Update operating system packages.
-4. Install Docker.
-5. Install Python.
-6. Configure Docker service.
-7. Configure Docker to start on boot.
-8. Format additional EBS volume.
-9. Create EBS mount directory.
-10. Mount EBS volume.
-11. Configure persistent EBS mounting.
-12. Verify EBS mount.
-13. Install EFS mount utilities.
-14. Create EFS mount directory.
-15. Configure EFS mounting.
-16. Configure EFS permissions.
-17. Configure EFS boot-time mounting.
-18. Verify EFS mount.
-19. Verify EBS read/write.
-20. Verify EFS read/write.
-
-### **7.3 Deploy initial Python application**
-
-1. Authenticate EC2 to Amazon ECR.
-2. Pull Docker image from ECR.
-3. Configure application environment variables.
-4. Configure Docker bind mount for EFS.
-5. Configure application access to additional EBS.
-6. Configure application access to RDS.
-7. Configure application access to Secrets Manager.
-8. Configure application startup.
-9. Configure Docker container restart policy.
-10. Configure application startup on reboot.
-11. Start application container.
-12. Verify application health-check endpoint.
-13. Test application.
-14. Test Python-to-RDS connection.
-15. Test Secrets Manager access.
-16. Test EFS read/write.
-17. Test EBS read/write.
-18. Verify application logging.
-19. Verify EC2 application deployment.
-
-### **7.4 Configure EC2 Application Load Balancer integration**
-
-1. Register initial EC2 instance with EC2 Target Group.
-2. Verify EC2 target registration.
-3. Verify Target Group health checks.
-4. Configure ALB routing to EC2 application.
-5. Test ALB traffic.
-6. Verify application availability through ALB.
-
-### **7.5 Prepare EC2 Amazon Machine Image**
-
-1. Finalize initial EC2 configuration.
-2. Verify application files.
-3. Verify Docker configuration.
-4. Verify EBS configuration.
-5. Verify EFS boot-time mount configuration.
-6. Verify application startup configuration.
-7. Create AMI.
-8. Verify AMI.
-9. Verify AMI and EBS snapshot mappings.
-
-### **7.6 Create EC2 Launch Template**
-
-1. Create Launch Template.
+1. Create EC2 instances.
 2. Configure AMI.
-3. Configure instance type.
+3. Configure instance types.
 4. Configure private subnet networking.
-5. Configure EC2 security group.
-6. Configure IAM instance profile.
-7. Configure EBS block device mappings.
-8. Configure Launch Template User Data.
-9. Configure EFS mounting in User Data.
-10. Configure application startup.
-11. Configure instance monitoring.
-12. Verify Launch Template configuration.
+5. Configure security groups.
+6. Attach IAM instance profile.
+7. Configure User Data.
+8. Configure EBS root volume.
+9. Create Launch Templates.
+10. Configure AMI in Launch Templates.
+11. Configure instance parameters.
+12. Create Auto Scaling Groups.
+13. Configure desired, minimum and maximum capacity.
+14. Attach ALB Target Group.
+15. Configure scaling policies.
+16. Verify EC2 infrastructure.
 
-### **7.7 Create EC2 Auto Scaling Group**
-
-1. Create Auto Scaling Group.
-2. Configure private application subnets.
-3. Attach EC2 ALB Target Group.
-4. Configure desired capacity.
-5. Configure minimum capacity.
-6. Configure maximum capacity.
-7. Configure health checks.
-8. Create scaling policies.
-9. Create CloudWatch scaling alarms.
-10. Verify Auto Scaling configuration.
-
-### **7.8 Test EC2 production deployment**
-
-1. Test Auto Scaling manual scale-out.
-2. Verify new EC2 instances launch from AMI.
-3. Verify Docker and Python on new EC2 instances.
-4. Verify EBS attachment on new EC2 instances.
-5. Verify automatic EFS mounting.
-6. Verify application startup.
-7. Verify ALB target registration.
-8. Verify Target Group health checks.
-9. Test Auto Scaling under load.
-10. Test scale-in.
-11. Test instance replacement.
-12. Verify application availability.
-
-## **PHASE 8 — Amazon ECS Fargate Production Deployment**
-
-EC2 is now deployed. Move to the second production environment.
-
-### **8.1 Configure ECS IAM and infrastructure**
+### 5.2 ECS Production
 
 1. Create ECS cluster.
-2. Configure ECS cluster networking.
-3. Create ECS task execution IAM role.
-4. Configure ECS task execution IAM policies.
-5. Create ECS task IAM role.
-6. Configure ECS task IAM policies.
-7. Configure IAM permissions for ECR.
-8. Configure IAM permissions for Secrets Manager.
-9. Configure IAM permissions for CloudWatch.
-10. Configure ECS security groups.
-11. Configure private subnet deployment.
-12. Configure ECS logging with CloudWatch.
-13. Verify ECS cluster provisioning.
+2. Configure ECS networking.
+3. Configure ECS IAM roles.
+4. Configure task execution role.
+5. Configure task role.
+6. Create task definitions.
+7. Configure Fargate launch type.
+8. Configure container image from ECR.
+9. Configure CPU and memory.
+10. Configure environment variables.
+11. Configure Secrets Manager integration.
+12. Configure RDS connectivity.
+13. Configure EFS integration.
+14. Configure CloudWatch logging.
+15. Create ECS service.
+16. Attach ECS service to ALB Target Group.
+17. Configure ECS service scaling.
+18. Verify ECS infrastructure.
 
-### **8.2 Configure ECS task definition**
-
-1. Create ECS task definition.
-2. Configure Fargate launch type.
-3. Configure Docker image from ECR.
-4. Configure CPU allocation.
-5. Configure memory allocation.
-6. Configure container port mappings.
-7. Configure container environment variables.
-8. Configure Secrets Manager integration.
-9. Configure RDS connectivity.
-10. Configure EFS volume integration.
-11. Configure EFS mount points.
-12. Configure container logging.
-13. Configure container health checks.
-14. Verify ECS task definition.
-
-### **8.3 Deploy ECS application**
-
-1. Create ECS service.
-2. Configure ECS service networking.
-3. Configure private application subnets.
-4. Configure ECS security groups.
-5. Configure desired task count.
-6. Configure ECS deployment strategy.
-7. Configure ECS service Auto Scaling.
-8. Configure minimum capacity.
-9. Configure maximum capacity.
-10. Configure ECS scaling policies.
-11. Configure ECS CloudWatch alarms.
-12. Attach ECS service to ALB Target Group.
-13. Verify ECS service deployment.
-14. Verify ECS task health.
-15. Verify ALB target registration.
-
-### **8.4 Test ECS production deployment**
-
-1. Verify ECS task deployment.
-2. Verify ECS service health.
-3. Test application availability through ALB.
-4. Verify application connectivity to RDS.
-5. Verify EFS read/write.
-6. Verify Secrets Manager access.
-7. Verify CloudWatch logging.
-8. Test ECS scaling.
-9. Test ECS scale-out.
-10. Test ECS scale-in.
-11. Test container replacement.
-12. Test ECS deployment.
-13. Test ECS deployment rollback.
-14. Verify ECS recovery.
-15. Verify CloudWatch logs, metrics and alarms.
-
-## **PHASE 9 — Amazon EKS Kubernetes Production Deployment**
-
-The third production environment is Amazon EKS.
-
-### **9.1 Create EKS cluster infrastructure**
+### 5.3 EKS Production
 
 1. Create EKS cluster.
-2. Configure EKS cluster networking.
-3. Configure Kubernetes control plane access.
-4. Configure private application subnets.
-5. Configure cluster endpoint access.
-6. Configure EKS security groups.
-7. Configure EKS access management.
-8. Configure Kubernetes IAM permissions.
-9. Create EKS managed node groups.
-10. Configure worker node instance types.
-11. Configure worker node IAM roles.
-12. Verify EKS cluster provisioning.
-13. Verify worker node registration.
-14. Verify cluster connectivity.
+2. Configure cluster networking.
+3. Configure cluster endpoint access.
+4. Configure security groups.
+5. Create managed node groups.
+6. Configure worker node instance types.
+7. Configure worker node IAM roles.
+8. Configure EKS access management.
+9. Configure Kubernetes IAM permissions.
+10. Verify cluster provisioning.
+11. Verify worker node registration.
 
-### **9.2 Configure EKS security and permissions**
+### 5.4 Lambda Production
 
-1. Configure IAM Roles for Service Accounts (IRSA) or EKS Pod Identity.
-2. Configure Kubernetes service accounts.
-3. Configure pod-level IAM permissions.
-4. Configure Secrets Manager access.
-5. Configure Kubernetes RBAC.
-6. Configure namespace permissions.
-7. Configure service account permissions.
-8. Verify secure application access.
+1. Create Lambda execution IAM role.
+2. Configure Lambda execution permissions.
+3. Create Lambda functions.
+4. Configure Python runtime.
+5. Configure function memory.
+6. Configure function timeout.
+7. Configure environment variables.
+8. Configure Secrets Manager access.
+9. Configure VPC connectivity where required.
+10. Configure API Gateway integration.
+11. Configure Lambda permissions.
+12. Verify function deployment.
+13. Test Lambda execution.
 
-### **9.3 Install Kubernetes infrastructure components**
+---
 
-1. Configure `kubectl`.
-2. Install Helm.
-3. Configure AWS Load Balancer Controller IAM permissions.
-4. Install AWS Load Balancer Controller.
-5. Configure EFS CSI driver.
-6. Install EBS CSI driver.
-7. Configure CloudWatch observability components.
-8. Verify Kubernetes infrastructure components.
-9. Verify CSI drivers.
-10. Verify AWS Load Balancer Controller.
+## PHASE 6 — Terraform Messaging and Storage Infrastructure
 
-### **9.4 Prepare Kubernetes application environment**
+### 6.1 Configure shared storage
 
-1. Create Kubernetes namespace.
-2. Create Kubernetes ConfigMaps.
-3. Configure application environment variables.
-4. Configure application Secrets Manager integration.
-5. Configure Kubernetes service accounts.
-6. Configure application IAM permissions.
-7. Verify namespace configuration.
-8. Verify application permissions.
+1. Create S3 buckets.
+2. Configure S3 encryption.
+3. Configure S3 versioning.
+4. Configure bucket access policies.
+5. Create EBS volumes.
+6. Configure EBS encryption.
+7. Create EFS filesystem.
+8. Configure EFS encryption.
+9. Create EFS mount targets.
+10. Configure EFS security groups.
+11. Verify storage availability.
 
-### **9.5 Configure Kubernetes persistent storage**
+### 6.2 Configure RDS
 
-1. Configure EFS storage integration.
-2. Create EFS StorageClass.
-3. Configure EFS persistent volumes.
-4. Configure EFS persistent volume claims.
-5. Configure EFS mount permissions.
-6. Configure EBS CSI storage integration.
-7. Create EBS StorageClass.
-8. Configure EBS persistent volumes where required.
-9. Configure EBS persistent volume claims where required.
-10. Verify EFS persistent storage.
-11. Verify EBS persistent storage.
+1. Create RDS subnet group.
+2. Configure database security group.
+3. Configure database engine.
+4. Configure instance specifications.
+5. Configure database storage.
+6. Configure encryption.
+7. Configure backup settings.
+8. Create RDS instance.
+9. Configure database.
+10. Verify database availability.
+11. Verify private connectivity.
 
-### **9.6 Deploy Python application to EKS**
+### 6.3 Configure Secrets Manager
 
-1. Create Kubernetes Deployment.
-2. Configure Docker image from ECR.
-3. Configure replica count.
-4. Configure container resource requests.
-5. Configure container resource limits.
-6. Configure application environment variables.
-7. Configure RDS connectivity.
-8. Configure EFS volume integration.
-9. Configure EBS volume integration where required.
-10. Configure application Secrets Manager integration.
-11. Configure application health probes.
-12. Configure readiness probes.
-13. Configure liveness probes.
-14. Deploy application.
-15. Verify pod health.
-16. Verify application deployment.
-17. Test Python-to-RDS connection.
-18. Test EFS shared storage.
-19. Test Secrets Manager access.
-20. Verify application availability.
+1. Create database secret.
+2. Configure RDS credentials.
+3. Store credentials in Secrets Manager.
+4. Configure secret encryption.
+5. Configure IAM access permissions.
+6. Configure secret access policies.
+7. Verify application access.
 
-### **9.7 Configure Kubernetes application traffic routing**
+### 6.4 Configure messaging services
 
-1. Create Kubernetes Service.
-2. Configure Service type.
-3. Create Kubernetes Ingress.
-4. Configure AWS Load Balancer Controller integration.
-5. Configure ALB Ingress rules.
-6. Configure HTTPS integration.
-7. Configure application traffic routing.
-8. Verify ingress configuration.
-9. Verify ALB target registration.
-10. Test application access through ALB.
+For EC2, ECS and EKS:
 
-### **9.8 Configure EKS scaling**
+1. Create SNS topics.
+2. Configure SNS subscriptions.
+3. Create SQS queues.
+4. Configure queue policies.
+5. Configure application permissions.
+6. Verify messaging integration.
 
-1. Configure Horizontal Pod Autoscaler (HPA).
-2. Configure pod resource monitoring.
-3. Configure Kubernetes scaling policies.
-4. Configure cluster capacity scaling.
-5. Install or configure Cluster Autoscaler or Karpenter.
-6. Configure worker node scaling.
-7. Test pod scale-out.
-8. Test pod scale-in.
-9. Test worker node scaling.
-10. Verify application availability during scaling.
+For Lambda:
 
-### **9.9 Test EKS production deployment**
+1. Configure SNS integration.
+2. Configure SQS integration.
+3. Configure DynamoDB.
+4. Configure Kinesis Data Streams.
+5. Configure event-driven integrations.
+6. Verify event processing.
 
-1. Verify Kubernetes cluster health.
-2. Verify worker node health.
-3. Verify pod deployment.
-4. Test pod replacement.
-5. Test pod scaling.
-6. Test worker node scaling.
-7. Test Kubernetes deployment rollback.
-8. Test RDS connectivity.
-9. Test EFS shared storage.
-10. Test Secrets Manager access.
-11. Verify ingress and ALB traffic.
-12. Verify CloudWatch logs.
-13. Verify CloudWatch metrics.
-14. Verify CloudWatch alarms.
-15. Verify application availability.
+---
 
-## **PHASE 10 — Route 53, Domain Routing and HTTPS Production Configuration**
+## PHASE 7 — Terraform Identity and Security Infrastructure
 
-Now connect the three deployed environments to their respective domain names.
+### 7.1 Configure IAM
 
-### **10.1 Configure production DNS records**
+1. Create IAM roles.
+2. Configure IAM policies.
+3. Configure EC2 instance permissions.
+4. Configure ECS task permissions.
+5. Configure EKS workload permissions.
+6. Configure Lambda execution permissions.
+7. Configure least-privilege access.
+8. Verify IAM permissions.
 
-1. Create EC2 DNS record.
-2. Point EC2 DNS record to ALB.
-3. Create ECS DNS record.
-4. Point ECS DNS record to ALB.
-5. Create EKS DNS record.
-6. Point EKS DNS record to its ALB or configured shared ALB.
-7. Configure host-based routing rules.
-8. Verify Route 53 DNS resolution.
+### 7.2 Configure encryption and secrets
 
-### **10.2 Verify SSL/TLS configuration**
+1. Configure KMS.
+2. Create encryption keys.
+3. Configure key policies.
+4. Configure Secrets Manager.
+5. Configure secret access policies.
+6. Verify encryption and access.
 
-1. Verify ACM certificate.
-2. Verify certificate domain coverage.
-3. Verify HTTPS listener.
-4. Verify HTTP-to-HTTPS redirect.
-5. Verify HTTPS access to EC2.
-6. Verify HTTPS access to ECS.
-7. Verify HTTPS access to EKS.
-8. Verify SSL/TLS certificate validity.
-
-### **10.3 Test domain routing**
-
-1. Test `ec2.example.com`.
-2. Verify traffic reaches EC2 application.
-3. Test `ecs.example.com`.
-4. Verify traffic reaches ECS application.
-5. Test `eks.example.com`.
-6. Verify traffic reaches EKS application.
-7. Verify ALB host-based routing.
-8. Verify application availability through all domains.
-
-## **PHASE 11 — AWS Security and Governance**
-
-Now strengthen the complete production environment with centralized security, governance and auditing.
-
-### **11.1 Configure AWS account governance**
+### 7.3 Configure centralized security
 
 1. Configure AWS Organizations.
-2. Create separate production, development and security accounts.
-3. Configure organizational units.
-4. Configure Service Control Policies.
-5. Configure account-level security policies.
-6. Configure IAM Identity Center.
-7. Configure centralized access management.
+2. Configure IAM Identity Center.
+3. Configure IAM Access Analyzer.
+4. Configure GuardDuty.
+5. Configure Security Hub.
+6. Configure security policies.
+7. Verify security configuration.
 
-### **11.2 Configure IAM security**
+---
 
-1. Review existing IAM users and roles.
-2. Review IAM policies.
-3. Create and manage IAM policies.
-4. Apply least-privilege access.
-5. Review EC2 IAM permissions.
-6. Review ECS task IAM permissions.
-7. Review EKS pod IAM permissions.
-8. Review GitHub Actions deployment permissions.
-9. Configure IAM Access Analyzer.
-10. Audit AWS account activity.
+## PHASE 8 — EC2 Production Deployment
 
-### **11.3 Configure security monitoring**
+1. Configure EC2 operating environment.
+2. Connect using Systems Manager.
+3. Install Docker and Python.
+4. Configure EBS mounting.
+5. Configure EFS mounting.
+6. Authenticate EC2 to ECR.
+7. Pull application image.
+8. Configure application environment variables.
+9. Configure RDS connectivity.
+10. Configure Secrets Manager access.
+11. Start application container.
+12. Verify application health.
+13. Test database connectivity.
+14. Test persistent storage.
+15. Register EC2 with ALB Target Group.
+16. Create application AMI.
+17. Configure Launch Template.
+18. Configure Auto Scaling Group.
+19. Test scale-out and scale-in.
+20. Verify production availability.
 
-1. Configure CloudTrail.
-2. Configure AWS Config.
-3. Configure Amazon GuardDuty.
-4. Configure AWS Security Hub.
-5. Review AWS Trusted Advisor recommendations.
-6. Configure security findings.
-7. Investigate security findings.
-8. Review unauthorized access attempts.
-9. Review configuration compliance.
-10. Verify security monitoring.
+---
 
-## **PHASE 12 — AWS Monitoring, Observability and Troubleshooting**
+## PHASE 9 — ECS Production Deployment
 
-Configure centralized monitoring for EC2, ECS, EKS, RDS and the Python application.
+1. Verify ECS cluster.
+2. Verify ECS IAM roles.
+3. Configure task definitions.
+4. Configure Fargate.
+5. Configure ECR image.
+6. Configure environment variables.
+7. Configure Secrets Manager.
+8. Configure RDS connectivity.
+9. Configure EFS volumes.
+10. Configure CloudWatch logging.
+11. Create ECS service.
+12. Attach ALB Target Group.
+13. Configure service Auto Scaling.
+14. Verify task health.
+15. Test application through ALB.
+16. Test scaling.
+17. Test container replacement.
+18. Test deployment rollback.
+19. Verify production availability.
 
-### **12.1 Configure CloudWatch monitoring**
+---
+
+## PHASE 10 — EKS Production Deployment
+
+### 10.1 Configure Kubernetes environment
+
+1. Configure kubectl.
+2. Install Helm.
+3. Connect to EKS cluster.
+4. Verify worker nodes.
+5. Configure Kubernetes namespaces.
+6. Configure Kubernetes RBAC.
+7. Configure service accounts.
+8. Configure IAM Roles for Service Accounts or EKS Pod Identity.
+
+### 10.2 Configure Kubernetes infrastructure
+
+1. Install AWS Load Balancer Controller.
+2. Configure EFS CSI driver.
+3. Configure EBS CSI driver.
+4. Configure Kubernetes storage classes.
+5. Configure persistent volumes.
+6. Configure persistent volume claims.
+7. Verify infrastructure components.
+
+### 10.3 Deploy application
+
+1. Create Kubernetes Deployment.
+2. Configure ECR image.
+3. Configure replica count.
+4. Configure resource requests and limits.
+5. Configure environment variables.
+6. Configure RDS connectivity.
+7. Configure EFS integration.
+8. Configure Secrets Manager integration.
+9. Configure health probes.
+10. Deploy application.
+11. Verify pod health.
+12. Verify application availability.
+
+### 10.4 Configure application traffic and scaling
+
+1. Create Kubernetes Service.
+2. Create Kubernetes Ingress.
+3. Configure AWS Load Balancer Controller.
+4. Configure ALB routing.
+5. Configure HTTPS.
+6. Configure Horizontal Pod Autoscaler.
+7. Configure node scaling.
+8. Test pod scaling.
+9. Test node scaling.
+10. Test deployment rollback.
+11. Verify production availability.
+
+---
+
+## PHASE 11 — Lambda Serverless Production Deployment
+
+### 11.1 Configure Lambda application
+
+1. Prepare Python Lambda functions.
+2. Configure Lambda dependencies.
+3. Configure deployment packages.
+4. Configure environment variables.
+5. Configure execution roles.
+6. Configure Secrets Manager integration.
+7. Configure database connectivity.
+8. Deploy Lambda functions.
+9. Verify function execution.
+
+### 11.2 Configure API Gateway
+
+1. Configure API resources and routes.
+2. Configure HTTP methods.
+3. Integrate API Gateway with Lambda.
+4. Configure Lambda invocation permissions.
+5. Configure API stages.
+6. Configure custom domain if required.
+7. Configure Route 53 DNS.
+8. Verify API endpoints.
+
+### 11.3 Configure event-driven architecture
+
+1. Configure SNS integration.
+2. Configure SQS integration.
+3. Configure DynamoDB.
+4. Configure Kinesis Data Streams.
+5. Configure event triggers.
+6. Configure event processing permissions.
+7. Test event-driven execution.
+8. Verify message processing.
+
+### 11.4 Test Lambda production
+
+1. Test Lambda execution.
+2. Test API Gateway requests.
+3. Test database connectivity.
+4. Test Secrets Manager access.
+5. Test S3 integration.
+6. Test DynamoDB operations.
+7. Test SNS and SQS integrations.
+8. Test Kinesis event processing.
+9. Verify application logging.
+10. Verify production availability.
+
+---
+
+## PHASE 12 — Domain, HTTPS and Production Traffic Validation
+
+### 12.1 Configure DNS
+
+1. Configure EC2 DNS records.
+2. Configure ECS DNS records.
+3. Configure EKS DNS records.
+4. Configure Lambda API DNS.
+5. Verify DNS resolution.
+
+### 12.2 Configure SSL/TLS
+
+1. Request ACM certificates.
+2. Configure DNS validation.
+3. Verify certificate issuance.
+4. Configure HTTPS listeners for ALB.
+5. Configure API Gateway custom domain where required.
+6. Verify HTTPS access.
+
+### 12.3 Validate application traffic
+
+1. Test EC2 application endpoint.
+2. Test ECS application endpoint.
+3. Test EKS application endpoint.
+4. Test Lambda API endpoint.
+5. Verify application routing.
+6. Verify health checks.
+7. Verify application availability.
+
+---
+
+## PHASE 13 — Monitoring, Observability and Troubleshooting
+
+### 13.1 Configure CloudWatch
 
 1. Configure CloudWatch metrics.
-2. Create CloudWatch dashboards.
-3. Create CloudWatch alarms.
+2. Create dashboards.
+3. Create alarms.
 4. Configure EC2 monitoring.
-5. Configure EC2 system logs.
-6. Monitor EC2 CPU usage.
-7. Monitor EC2 memory usage.
-8. Monitor EC2 disk usage.
-9. Monitor RDS performance.
-10. Monitor ECS workloads.
-11. Monitor EKS workloads.
-12. Monitor application logs.
-13. Monitor application health.
-14. Configure CloudWatch notifications and alerting.
+5. Configure ECS monitoring.
+6. Configure EKS monitoring.
+7. Configure Lambda monitoring.
+8. Configure RDS monitoring.
+9. Configure application logging.
+10. Configure notifications and alerts.
 
-### **12.2 Configure application observability**
+### 13.2 Configure CloudTrail and AWS Config
 
-1. Configure centralized application logging.
-2. Configure application log groups.
-3. Configure log retention.
-4. Configure application performance monitoring.
-5. Configure AWS X-Ray.
-6. Configure application tracing.
-7. Monitor application requests.
-8. Monitor database performance.
-9. Monitor application errors.
-10. Monitor application response times.
+1. Configure CloudTrail.
+2. Configure event logging.
+3. Configure AWS Config.
+4. Configure configuration recording.
+5. Configure compliance monitoring.
+6. Verify audit trails.
 
-### **12.3 Configure infrastructure monitoring**
+### 13.3 Configure AWS X-Ray
 
-1. Monitor EC2 Auto Scaling.
-2. Monitor EC2 Target Group health.
-3. Monitor ECS service health.
-4. Monitor ECS task failures.
-5. Monitor EKS cluster health.
-6. Monitor Kubernetes pod health.
-7. Monitor worker node health.
-8. Monitor ALB traffic.
-9. Monitor ALB Target Group health.
-10. Monitor RDS availability.
-11. Monitor EFS storage.
-12. Monitor EBS volumes.
+1. Configure X-Ray.
+2. Enable application tracing.
+3. Configure tracing for supported application components.
+4. Monitor application requests.
+5. Investigate application errors.
+6. Analyze request performance.
 
-### **12.4 Perform production troubleshooting**
+### 13.4 Production troubleshooting
 
 1. Investigate failed deployments.
 2. Troubleshoot network connectivity.
 3. Investigate application errors.
-4. Investigate database connectivity failures.
-5. Investigate Secrets Manager access failures.
-6. Investigate EFS mounting failures.
-7. Investigate EBS mounting failures.
-8. Investigate container failures.
-9. Investigate Kubernetes pod failures.
-10. Identify infrastructure performance problems.
+4. Investigate database connectivity.
+5. Investigate IAM permission failures.
+6. Investigate storage mounting failures.
+7. Investigate container failures.
+8. Investigate Kubernetes pod failures.
+9. Investigate Lambda execution failures.
+10. Investigate API Gateway errors.
 11. Investigate failed health checks.
-12. Generate incident reports.
+12. Document incident reports.
 
-## **PHASE 13 — AWS Backup and Disaster Recovery**
+---
 
-Prepare the infrastructure to recover from failures, accidental deletion and data loss.
+## PHASE 14 — Backup and Disaster Recovery
 
-### **13.1 Configure AWS Backup**
+### 14.1 Configure AWS Backup
 
-1. Create AWS Backup vault.
-2. Configure backup encryption.
-3. Create AWS Backup plans.
+1. Create backup vault.
+2. Configure encryption.
+3. Create backup plans.
 4. Configure backup schedules.
-5. Configure backup retention policies.
+5. Configure retention policies.
 6. Configure resource assignments.
-7. Verify AWS Backup configuration.
+7. Verify backup configuration.
 
-### **13.2 Configure database and storage backups**
+### 14.2 Configure resource backups
 
 1. Configure EBS snapshots.
-2. Configure EBS backup policies.
-3. Configure RDS automated backups.
-4. Configure RDS snapshot backups.
-5. Configure RDS backup retention.
-6. Configure RDS Multi-AZ.
-7. Configure EFS backups.
-8. Configure S3 versioning.
-9. Configure S3 replication.
-10. Verify backup completion.
+2. Configure RDS automated backups.
+3. Configure RDS snapshots.
+4. Configure EFS backups.
+5. Configure S3 versioning.
+6. Configure S3 replication.
+7. Configure DynamoDB backups.
+8. Verify backup completion.
 
-### **13.3 Configure disaster recovery**
+### 14.3 Configure disaster recovery
 
 1. Understand Recovery Point Objectives (RPO).
 2. Understand Recovery Time Objectives (RTO).
-3. Configure Route 53 health checks.
-4. Configure Route 53 failover routing.
+3. Configure recovery procedures.
+4. Configure Route 53 failover where applicable.
 5. Understand AWS Elastic Disaster Recovery.
-6. Configure recovery procedures.
-7. Document backup procedures.
-8. Document recovery procedures.
+6. Document recovery procedures.
 
-### **13.4 Perform disaster recovery testing**
+### 14.4 Test disaster recovery
 
 1. Simulate infrastructure failure.
-2. Restore EBS resources from snapshots.
+2. Restore EBS from snapshots.
 3. Restore RDS from backups.
 4. Restore EFS data.
 5. Restore application infrastructure.
 6. Verify database recovery.
 7. Verify storage recovery.
 8. Verify application recovery.
-9. Test disaster recovery procedures.
-10. Document recovery results.
+9. Document recovery results.
 
-## **PHASE 14 — Final Production Validation and Documentation**
+---
 
-This is the final stage. Verify that the same application works correctly across all three independent deployment environments.
+## PHASE 15 — Final Production Validation and Documentation
 
-### **14.1 EC2 production validation**
+### 15.1 EC2 validation
 
-1. Verify EC2 application deployment.
-2. Verify EC2 Auto Scaling.
-3. Verify EC2 application health.
-4. Verify EC2 database connectivity.
-5. Verify EC2 Secrets Manager access.
-6. Verify EC2 EFS access.
-7. Verify EC2 EBS access.
-8. Verify EC2 ALB routing.
-9. Verify EC2 domain and HTTPS.
-10. Verify EC2 monitoring and alerts.
+1. Verify application deployment.
+2. Verify EC2 health.
+3. Verify Auto Scaling.
+4. Verify database connectivity.
+5. Verify Secrets Manager access.
+6. Verify EBS and EFS access.
+7. Verify ALB routing.
+8. Verify domain and HTTPS.
+9. Verify monitoring and alerts.
 
-### **14.2 ECS production validation**
+### 15.2 ECS validation
 
-1. Verify ECS application deployment.
-2. Verify ECS service health.
-3. Verify ECS service Auto Scaling.
-4. Verify ECS database connectivity.
-5. Verify ECS Secrets Manager access.
-6. Verify ECS EFS access.
-7. Verify ECS ALB routing.
-8. Verify ECS domain and HTTPS.
-9. Verify ECS monitoring and alerts.
-10. Verify ECS deployment rollback.
+1. Verify ECS cluster.
+2. Verify task health.
+3. Verify service deployment.
+4. Verify service Auto Scaling.
+5. Verify database connectivity.
+6. Verify EFS access.
+7. Verify ALB routing.
+8. Verify domain and HTTPS.
+9. Verify deployment rollback.
+10. Verify monitoring and alerts.
 
-### **14.3 EKS production validation**
+### 15.3 EKS validation
 
-1. Verify EKS cluster health.
-2. Verify Kubernetes application deployment.
-3. Verify pod health.
-4. Verify HPA scaling.
-5. Verify worker node scaling.
-6. Verify Kubernetes database connectivity.
-7. Verify Secrets Manager access.
+1. Verify cluster health.
+2. Verify worker node health.
+3. Verify application deployment.
+4. Verify pod health.
+5. Verify HPA scaling.
+6. Verify node scaling.
+7. Verify database connectivity.
 8. Verify EFS access.
-9. Verify EBS persistent storage where required.
-10. Verify Ingress and ALB routing.
-11. Verify EKS domain and HTTPS.
+9. Verify Ingress and ALB routing.
+10. Verify domain and HTTPS.
+11. Verify deployment rollback.
 12. Verify monitoring and alerts.
-13. Verify Kubernetes deployment rollback.
 
-### **14.4 Cross-environment application validation**
+### 15.4 Lambda validation
 
-1. Verify the same Python application runs on EC2.
-2. Verify the same Python application runs on ECS.
-3. Verify the same Python application runs on EKS.
-4. Verify all three environments use the intended RDS database.
-5. Verify all three environments retrieve credentials securely.
-6. Verify persistent storage functionality.
-7. Verify application health checks.
-8. Verify application logging.
-9. Verify load balancing.
-10. Verify application availability.
-11. Verify scaling and recovery.
-12. Verify production security.
+1. Verify Lambda function deployment.
+2. Verify function execution.
+3. Verify API Gateway integration.
+4. Verify database connectivity.
+5. Verify Secrets Manager access.
+6. Verify S3 integration.
+7. Verify DynamoDB operations.
+8. Verify SNS and SQS integrations.
+9. Verify Kinesis event processing.
+10. Verify monitoring and alerts.
 
+### 15.5 Cross-environment validation
 
+1. Verify the same Python application across all four production environments.
+2. Verify database connectivity.
+3. Verify secure credentials management.
+4. Verify persistent storage functionality where applicable.
+5. Verify application health checks.
+6. Verify logging and monitoring.
+7. Verify traffic routing.
+8. Verify scaling.
+9. Verify security.
+10. Verify recovery procedures.
 
+---
 
-## **The final workflow at a glance**
+# Final Project Objectives
 
-## **Production implementation sequence**
+By completing this project, the portfolio will demonstrate practical experience in:
 
-1. **Development environment and Python application**
+- Python application development.
+- Linux administration.
+- Git and GitHub.
+- Docker containerization.
+- Terraform Infrastructure as Code.
+- AWS networking and infrastructure provisioning.
+- EC2 production deployment.
+- ECS container orchestration.
+- EKS Kubernetes orchestration.
+- Lambda serverless architecture.
+- AWS identity and security management.
+- Messaging and storage services.
+- CI/CD automation using GitHub Actions.
+- CloudWatch monitoring and observability.
+- CloudTrail auditing and AWS Config.
+- Application tracing using AWS X-Ray.
+- Production troubleshooting and incident management.
+- AWS Backup and disaster recovery.
 
-   Python, Git, Docker, application development and local testing.
-2. **Terraform foundation**
+## Production Deployment Sequence
 
-   Terraform, AWS CLI, remote state and infrastructure configuration.
-3. **GitHub Actions and OIDC**
+1. Python Application Development
+2. Terraform Foundation
+3. GitHub Actions and CI/CD Authentication
+4. Networking Infrastructure
+5. Compute, Messaging, Storage and Identity Infrastructure
+6. EC2 Production
+7. ECS Production
+8. EKS Production
+9. Lambda Production
+10. Domain and HTTPS Configuration
+11. Security and Governance
+12. Monitoring and Observability
+13. Backup and Disaster Recovery
+14. Final Production Validation and Documentation
 
-   Deployment IAM role and automated infrastructure deployment.
-4. **VPC and networking**
-
-   VPC, subnets, routing, NAT, security groups and VPC endpoints.
-5. **Shared AWS infrastructure**
-
-   IAM, EFS, RDS, Secrets Manager, EBS and ECR.
-6. **Domain preparation and ALB**
-
-   Route 53, ACM, HTTPS and application load balancing.
-7. **EC2 production deployment**
-
-   Initial EC2, Docker, EFS, EBS, AMI, Launch Template and Auto Scaling.
-8. **ECS production deployment**
-
-   ECS cluster, task definitions, Fargate, services and scaling.
-9. **EKS production deployment**
-
-   EKS cluster, worker nodes, Kubernetes, storage, Ingress and scaling.
-10. **Domain and HTTPS activation**
-
-    DNS records, host-based routing and production verification.
-11. **Security and governance**
-
-    Organizations, IAM, CloudTrail, Config, GuardDuty and Security Hub.
-12. **Monitoring and troubleshooting**
-
-    CloudWatch, X-Ray, logs, metrics, alarms and incident investigation.
-13. **Backup and disaster recovery**
-
-    AWS Backup, snapshots, replication, restoration and recovery testing.
-14. **Final production validation**
-
-    
+**Final Goal:** Build one Python application and demonstrate four different production deployment architectures on AWS using Terraform, with supporting security, automation, monitoring, troubleshooting and disaster recovery capabilities.
